@@ -1,0 +1,51 @@
+[project]
+name = "reenforcing-learning"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "None", email = "None@None.com"},
+]
+dependencies = [
+    "gymnasium[box2d]",
+    "numpy",
+    "moviepy",
+    "matplotlib",
+    "packaging",
+    "Pillow",
+    "pyparsing",
+    "cycler",
+    "python-dateutil",
+    "kiwisolver",
+    "six",
+    "Box2D-py",
+    "pygame",
+    "pytest",
+    "pluggy",
+    "pygments",
+    "iniconfig"
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = true
+
+[tool.pyright]
+# https://github.com/microsoft/pyright/blob/main/docs/configuration.md
+useLibraryCodeForTypes = true
+exclude = [".venv"]
+
+[tool.ruff]
+# https://beta.ruff.rs/docs/configuration/
+select = ['E', 'W', 'F', 'I', 'B', 'C4', 'ARG', 'SIM']
+ignore = ['W291', 'W292', 'W293']
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "."
+]
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
