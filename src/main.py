@@ -13,8 +13,10 @@ def train_qlearning(num_episodes=3000):
 
     # Definir bounds recortados (igual que antes)
     bounds = list(zip(env.observation_space.low, env.observation_space.high))
-    bounds[0] = (-1.0, 1.0);  bounds[1] = (-1.0, 1.5)
-    bounds[2] = (-2.0, 2.0);  bounds[3] = (-2.0, 2.0)
+    bounds[0] = (-1.0, 1.0)
+    bounds[1] = (-1.0, 1.5)
+    bounds[2] = (-2.0, 2.0)
+    bounds[3] = (-2.0, 2.0)
     bounds[4] = (-math.pi, math.pi)
     bounds[5] = (-2.0, 2.0)
 
@@ -24,7 +26,7 @@ def train_qlearning(num_episodes=3000):
 
     rewards, moving_avg = [], []
 
-    for ep in range(1, num_episodes+1):
+    for ep in range(1, num_episodes + 1):
         state = reset_env(env, seed=ep)
         total_r = 0
         done    = False
